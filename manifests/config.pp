@@ -165,7 +165,11 @@ class warewulf::config (
   exec { 'warewulf_overlay_build':
     command     => 'wwctl overlay build',
     environment => 'HOME=/root',
-    subscribe   => [Exec['warewulf_configure'], File['/etc/warewulf/nodes.conf']],
+    subscribe   => [
+      Exec['warewulf_configure'],
+      File['/etc/warewulf/warewulf.conf'],
+      File['/etc/warewulf/nodes.conf']
+    ],
     refreshonly => true,
   }
 
